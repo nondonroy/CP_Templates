@@ -16,6 +16,8 @@ vector<ll> dijkstra(ll n, vector<vector<pair<ll, ll>>> &adj, ll source){
         ll d = pq.top().first;
         ll node = pq.top().second;
 
+        pq.pop();
+
        if(dist[node] < d) continue;
 
         for (auto it : adj[node]){
