@@ -9,17 +9,14 @@ vector<ll> dijkstra(ll n, vector<vector<pair<ll, ll>>> &adj, ll source){
 
     dist[source] = 0;
     pq.push({0, source});
-    vector<bool> vis(n + 1);
+    
 
     while (!pq.empty()){
 
         ll d = pq.top().first;
         ll node = pq.top().second;
 
-        pq.pop();
-
-        if (vis[node]) continue;
-        vis[node] = true;
+       if(dist[node] < d) continue;
 
         for (auto it : adj[node]){
 
