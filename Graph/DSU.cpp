@@ -4,10 +4,15 @@ vector<int> rnk(N, 0);
 vector<int> par(N);
 vector<int> sz(N, 1);
 
+void init(ll n) {
+    for(ll i = 1; i <= n; i++) par[i] = i;
+}
+
 int findpar(int node) {
     if (node == par[node]) return node;
     return par[node] = findpar(par[node]);
 }
+
 
 void unionByrank(int u, int v) {
     int ulp_u = findpar(u);
@@ -43,9 +48,11 @@ void unionBysize(int u, int v) {
 }
 
 void solve() {
-    for (int i = 0; i < N; i++) par[i] = i; // initialize parent 
+
     int n;
     cin >> n;
+
+    init(n);
 
     for (int i = 0; i < n; i++) {
         int u, v;
