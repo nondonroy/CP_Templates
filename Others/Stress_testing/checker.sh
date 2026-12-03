@@ -22,3 +22,7 @@ cat out1
 
 echo -e "\nCorrect answer is:"
 cat out2
+
+
+chmod +x script.sh
+./script.sh
